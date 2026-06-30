@@ -1,0 +1,150 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #0e1511;
+  }
+}
+
+@layer utilities {
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  
+  .glass-card {
+    background: rgba(14, 21, 17, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-left: 1px solid rgba(255, 255, 255, 0.02);
+    border-right: 1px solid rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+  }
+
+  .glass-panel {
+    background: rgba(26, 33, 29, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-left: 1px solid rgba(255, 255, 255, 0.02);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  .glow-border {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05),
+                0 0 15px rgba(78, 222, 163, 0.1);
+  }
+  
+  .text-glow-primary {
+    text-shadow: 0 0 10px rgba(78, 222, 163, 0.5);
+  }
+
+  .glass-button {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+  }
+
+  .input-inset {
+    background: rgba(9, 16, 12, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .input-inset:focus-within {
+    border-color: #0566d9;
+    box-shadow: 0 0 0 1px #0566d9;
+  }
+
+  /* Form inputs styling for SignUp */
+  .fintech-input {
+    background-color: var(--color-surface-container-high, #242c27);
+    border: 1px solid transparent;
+    color: var(--color-on-surface, #dde4dd);
+    transition: all 0.2s ease;
+  }
+  .fintech-input:focus {
+    outline: none;
+    border-color: var(--color-primary, #4edea3);
+    box-shadow: 0 0 0 1px var(--color-primary, #4edea3);
+    background-color: var(--color-surface-container-highest, #2f3632);
+  }
+  .fintech-input::placeholder {
+    color: var(--color-on-surface-variant, #bbcabf);
+  }
+
+  /* Custom checkbox */
+  .fintech-checkbox {
+    appearance: none;
+    background-color: var(--color-surface-container-high, #242c27);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+  .fintech-checkbox:checked {
+    background-color: var(--color-primary, #4edea3);
+    border-color: var(--color-primary, #4edea3);
+  }
+  .fintech-checkbox:checked::after {
+    content: '\e5ca'; /* Material Symbols check */
+    font-family: 'Material Symbols Outlined';
+    color: var(--color-on-primary, #003824);
+    font-size: 14px;
+    font-weight: 700;
+    font-variation-settings: 'FILL' 1;
+  }
+
+  @keyframes pulse-bg {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .bg-animated-dark {
+    background: radial-gradient(circle at top right, rgba(78, 222, 163, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at bottom left, rgba(5, 102, 217, 0.05) 0%, transparent 40%);
+    background-size: 200% 200%;
+    animation: pulse-bg 15s ease infinite;
+    background-color: var(--color-background, #0e1511);
+  }
+
+  .glow-border:focus-within {
+    box-shadow: 0 0 0 1px #adc6ff;
+  }
+  
+  /* Subtly hide scrollbar for clean look */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+}
